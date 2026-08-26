@@ -71,12 +71,7 @@ Use scrollshot2pdf as a fallback solution when:
 In the terminal, enter one of these:
 
 ```bash
-# Install using pip
 pip install git+https://github.com/osteele/scrollshot2pdf.git
-```
-
-```bash
-# Install using uv
 uv tool install git+https://github.com/osteele/scrollshot2pdf.git
 ```
 
@@ -154,21 +149,12 @@ scrollshot2pdf input.png \
 - `--ocr-lang`: OCR language (default: eng)
 - `--no-ocr`: Disable OCR (default)
 
-The OCR feature makes your PDFs searchable by adding an invisible text layer over the image. This is the only feature that requires the Tesseract library. Without OCR, the PDFs will still be created, but text won't be searchable.
+OCR uses the Tesseract library, and only works on Latin characters.
 
-OCR uses the Tesseract library and supports multiple languages including non-Latin scripts when appropriate language packs are installed.
-
-To use OCR features, install with OCR support:
+Additional dependencies for OCR:
 
 ```bash
-# Install with OCR support using pip
-pip install "git+https://github.com/osteele/scrollshot2pdf.git[ocr]"
-
-# Or with uv tool
-uv tool install --with ocr git+https://github.com/osteele/scrollshot2pdf.git
-
-# Or add OCR dependency separately
-pip install pytesseract
+pip install pytesseract pdf2image
 ```
 
 On Ubuntu/Debian:
@@ -204,7 +190,6 @@ Each size is also available in landscape orientation by adding "-landscape" to t
 Run `scrollshot2pdf --help` to see the complete list of available page sizes.
 
 ### Margin Format
-
 Margins can be specified in:
 - Millimeters: e.g., "20mm"
 - Pixels: e.g., "50px" or just "50"
